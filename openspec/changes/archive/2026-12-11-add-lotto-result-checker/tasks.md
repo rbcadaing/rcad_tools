@@ -33,7 +33,7 @@
 ## 6. Container and CI
 
 - [x] 6.1 Update the Dockerfile so the runtime stage installs Chromium, its system dependencies and `xvfb` (`playwright install --with-deps chromium`, with `PLAYWRIGHT_BROWSERS_PATH` readable by the non-root `app` user), and make `docker/entrypoint.sh` start `Xvfb` and export `DISPLAY` unless `RCAD_BROWSER_HEADLESS=true`. Verify that `docker build .` succeeds, the container is healthy, and a check request returns 200 or a 502/504 problem (not 500).
-- [ ] 6.2 Add a cached `uv run playwright install --with-deps chromium` step to `.github/workflows/ci.yml` before pytest. Verify that the `browser`-marked tests run (not skip) in the CI log and that coverage stays ≥ 90%.
+- [x] 6.2 Add a cached `uv run playwright install --with-deps chromium` step to `.github/workflows/ci.yml` before pytest. Verify that the `browser`-marked tests run (not skip) in the CI log and that coverage stays ≥ 90%.
 
 ## 7. Integration check
 
