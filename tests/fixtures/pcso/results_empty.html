@@ -1,0 +1,488 @@
+<!DOCTYPE html><html><head><title>
+	Philippine Charity Sweepstakes Office
+</title>
+    <!-- Bootstrap and JQuery -->
+    <!-- Custom CSS and javascript -->
+    <!-- Pre-loader -->
+    <style>
+        .no-js #loader {display: none;}
+        .js #loader {display: block; position: absolute; left: 100px; top: 0;}
+        /* Fixture: PCSO hides this full-page preloader with JavaScript, which is stripped here. */
+        .pre-con {display: none;}
+    </style>
+</head>
+<body>
+    <div class="pre-con"></div>
+    <form method="post" action="./searchlottoresult.aspx" id="mainform">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="fixture">
+</div>
+<div class="aspNetHidden">
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="fixture">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="fixture">
+</div>
+        <!-- Navigation bar -->
+        <div class="navbar navbar-default bg-dark navbar-fixed-top" role="navigation">
+<div class="container container-navbar">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="http://www.gov.ph/">
+        </a>
+        <a class="navbar-brand" href="/">
+        </a>
+    </div>
+    <div class="collapse navbar-collapse">
+        <ul class="nav navbar-nav">
+            <li>&nbsp;</li>
+            <li>
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">About <b class="caret"></b></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/About/About.aspx">About PCSO</a></li>
+                    <li><a href="/About/History.aspx">History</a></li>
+                    <li><a href="/About/Hymn.aspx">PCSO Hymn</a></li>
+                    <li><a href="/About/VisionMission.aspx">Vision and Mission</a></li>
+                    <li><a href="/About/Prayer.aspx">PCSO Prayer</a></li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Mandate <b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/About/Mandate/PCSOCharter.aspx">PCSO Charter</a></li>
+                            <li><a href="/About/Mandate/MandatoryContributions.aspx">Mandatory Contributions</a></li>
+                            <li><a href="/About/Mandate/RevenueAllocation.aspx">Revenue Allocation</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Organization <b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/About/Organization/OrgChart.aspx">PCSO Organizational Chart (Rationalized)</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=OBD">Office of the Board of Directors</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=OC">Office of the Chairperson</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=OBS">Office of the Board Secretary</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=OGM">Office of the General Manager</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=AS">Administrative Sector</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=BOS">Branch Operations Sector</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=CS">Charity Sector</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=GPDMS">Gaming, Product Development and Marketing Sector</a></li>
+                            <li><a href="/About/Organization/OrgChart.aspx?OrgChart=MSS">Management Services Sector</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">PCSO Directories<b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/About/Directories/MainOffice.aspx">Main Office</a></li>
+                            <li><a href="/About/Directories/MetroManilaExtensionOffices.aspx">Metro Manila Extension Office</a></li>
+                            <li><a href="/About/Directories/NorthernAndCentralLuzonDepartment.aspx">Northern and Central Luzon (NCL) Department</a></li>
+                            <li><a href="/About/Directories/SouthernTagalogAndBicolRegionDepartment.aspx">Southern Tagalog and Bicol Region (STBR) Department</a></li>
+                            <li><a href="/About/Directories/VisayasDepartment.aspx">Visayas Department</a></li>
+                            <li><a href="/About/Directories/MindanaoDepartment.aspx">Mindanao Department</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/About/Affiliations.aspx">Affiliations</a></li>
+                    <li><a href="/About/Careers.aspx">Careers</a></li>
+                    <li><a href="/About/PressRelease.aspx">Press Release Archive</a></li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Privacy Policy<b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/About/PrivacyPolicy/PrivacyNotice.aspx">Privacy Notice</a></li>
+                            <li><a href="/About/PrivacyPolicy/DataPrivacyMAPOnlineApplication.aspx">Data Privacy on MAP Online Application</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/About/copyrights.aspx">Copyrights</a></li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Corporate Social Responsibility<b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Corporate Social Responsibility Statement<b class="caret" style="float: right"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li><a target="_blank" href="/pcsofiles/CGS/YearEnd Report pp. 28-30.pdf">2023 Year End Report, pp. 28-30</a></li>
+                                    <li><a target="_blank" href="/pcsofiles/CGS/Manual of Corporate Governance 2016 p11.pdf">Manual of Corporate Governance 2016</a></li>
+                                    <li><a target="_blank" href="/pcsofiles/CGS/ApprovedGuidlines Corporate Social Responsibility.pdf">Approved Guidlines Corporate Social Responsibility</a></li>
+                                    <li><a target="_blank" href="/pcsofiles/About/Corporate Social Responsibility Statement 20250228.pdf">Corporate Social Responsibility Statement</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Programs and Services <b class="caret"></b></a>
+                <ul class="dropdown-menu">
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">CAD Programs and Services<b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/ProgramsAndServices/CAD/MedicalAccessProgram.aspx">Medical Assistance Program (MAP)</a></li>
+                            <li><a href="/ProgramsAndServices/CAD/IPP.aspx">Institutional Partnership Program (IPP)</a></li>
+                            <li><a href="/ProgramsAndServices/CAD/MTVDonationProgram.aspx">Medical Transport Vehicle (MTV) Donation Program</a></li>
+                            <li><a href="/ProgramsAndServices/CAD/MedicalEquipmentDonationProgram.aspx">Medical Equipment Donation Program</a></li>
+							<li><a href="/pcsofiles/CGS/Revised implementing Rules and Regulation of The Medical Assistance Program (MAP) 2026.pdf">Revised implementing Rules and Regulation of The Medical Assistance Program (MAP) 2026</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">MSD Programs and Services<b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/ProgramsAndServices/MSD/AuxiliaryAmbulanceService.aspx">Patient Transport Service</a></li>
+                            <li><a href="/ProgramsAndServices/MSD/MedicalAndDentalMission.aspx">Medical and Dental Mission Program</a></li>
+                            <li><a href="/ProgramsAndServices/MSD/MedicineDonationProgramInKind.aspx">Medicine Donation Program</a></li>
+                            <li><a href="/ProgramsAndServices/MSD/OutPatientServicesProgram.aspx">Out Patient Services Program</a></li>
+							<li><a href="/pcsofiles/CGS/Revised implementing Rules and Regulation of The Medicine Donation Program (MDP) 2026.pdf">Revised implementing Rules and Regulation of The Medicine Donation Program (MDP) 2026</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/ProgramsAndServices/MandatoryContributions.aspx">Mandatory Contributions</a></li>
+					<li><a href="/ProgramsAndServices/CorporateSocialResponsibility.aspx">Corporate Social Responsibility</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Games <b class="caret"></b></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/Games/ResponsibleGaming.aspx" title="RG">Responsible Gaming</a></li>
+					<li><a href="https://sukilotto.pcso.gov.ph/" title="Go to Suki Lotto Official Website">Suki Lotto</a></li>
+                    <li><a href="/Games/LottoMatik.aspx">LottoMatik</a></li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Lotto Games <b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/Games/Lotto/UltraLotto658.aspx">Ultra Lotto 6/58</a></li>
+                            <li><a href="/Games/Lotto/GrandLotto655.aspx">Grand Lotto 6/55</a></li>
+                            <li><a href="/Games/Lotto/SuperLotto649.aspx">Super Lotto 6/49</a></li>
+                            <li><a href="/Games/Lotto/MegaLotto645.aspx">Mega Lotto 6/45</a></li>
+                            <li><a href="/Games/Lotto/Lotto642.aspx">Lotto 6/42</a></li>
+                            <li><a href="/Games/Lotto/6D.aspx">6D Lotto</a></li>
+                            <li><a href="/Games/Lotto/4D.aspx">4D Lotto</a></li>
+                            <li><a href="/Games/Lotto/3D.aspx">3D Lotto</a></li>
+                            <li><a href="/Games/Lotto/2D.aspx">2D Lotto</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/Games/ScratchIt.aspx">Scratch it! KaskaSwerte</a></li>
+                    <li><a href="/Games/SmallTownLottery.aspx">Small Town Lottery</a></li>
+                    <li>
+                        <div class="dropdown-divider"></div>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Search Draw Results <b class="caret" style="float: right"></b></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/SearchLottoResult.aspx">Lotto Draw Results by Date</a></li>
+                            <li><a href="/Cotejo/CotejoSearch.aspx">Lotto Draw Results by Cotejo</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/Games/ScheduleOfDrawsAndHorseRaces.aspx">Lotto Draws and Horse Races</a></li>
+                    <li><a href="/LiveStreaming.aspx">Draw Livestreaming</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">E-Services<b class="caret"></b></a>
+                <ul id="listeservicesnavbar" class="dropdown-menu">
+                <li><a target="_blank" href="/pcsofiles/ProgramsAndServices/How to apply Medical Assistance in PCSO (2).pdf">How to Apply Medical Assistance to PCSO</a></li><li><a target="_blank" href="https://onlinemap.pcso.gov.ph">Online MAP Application</a></li><li><a target="_blank" href="https://phf.pcso.gov.ph">Partner Healthcare Facility Dashboard</a></li><li><a target="_blank" href="/pcsofiles/ProgramsAndServices/Medicine_Providers_Accepting_PCSO_GL-Nationwide_2023-09-11(20231010).pdf">List of Medicine Providers Accepting PCSO Guarantee Letter Nationwide</a></li></ul>
+            </li>
+            <li>
+                <a href="https://intranet.pcso.gov.ph/" target="_blank">Intranet </a>
+            </li>
+            <li><a href="/Corporate/Bidding.aspx">Procurement</a></li>
+			<li><a target="_blank" href="https://whistleblowing.gcg.gov.ph/#/">Whistleblowing</a></li>
+            <li><a href="/Downloads.aspx">Downloads</a></li>
+            <li><a href="/FAQs.aspx">FAQs</a></li>
+            <li><a href="/contact_us.aspx">Contact Us</a></li>
+        </ul>
+    </div>
+</div>
+        </div>
+        <!-- Header -->
+        <div class="container">
+            <header>
+<div id="header-col1">
+    <a href="/">
+        </a>
+</div>
+<div id="header-col2">
+    <div id="header-col2-title1a">Republic of the Philippines</div>
+    <div id="header-col2-title1b">Office of the President</div>
+    <div id="header-col2-title2">Philippine Charity Sweepstakes Office</div>
+</div>
+<div id="header-col3">
+    <a href="/Corporate/Transparency.aspx" target="_blank">
+        </a>
+    <a href="/Corporate/CorporateGovernanceScorecard.aspx" target="_blank">
+        </a>
+ <a href="https://whistleblowing.gcg.gov.ph/" target="_blank">
+        </a>
+</div>
+            </header>
+        </div>
+        <div class="minimum-height">
+    <div class="container">
+        <div class="col-xs-9">
+            <article>
+                <h1 style="margin-bottom: 30px;">
+    Search Lotto Draw Result by Date
+                </h1>
+    <div id="search-lotto">
+        <p class="instruction">
+            Instruction: Set the Start Date and End Date of Lotto Draw and select from the list of Lotto games below to view a complete list of current and past draw results:
+        </p>
+        <br>
+        <div class="row">
+            <div class="col-lg-2">
+                <label><b>Set Draw Date</b></label>
+            </div>
+            <div class="col-lg-5">
+                <label>From:</label>
+                <div class="form-inline">
+                    <select name="ctl00$ctl00$cphContainer$cpContent$ddlStartMonth" id="cphContainer_cpContent_ddlStartMonth" class="form-control">
+	<option value="January">January</option>
+	<option value="February">February</option>
+	<option value="March">March</option>
+	<option value="April">April</option>
+	<option value="May">May</option>
+	<option value="June">June</option>
+	<option value="July">July</option>
+	<option value="August">August</option>
+	<option value="September">September</option>
+	<option value="October">October</option>
+	<option value="November">November</option>
+	<option selected="selected" value="December">December</option>
+</select>
+                    <select name="ctl00$ctl00$cphContainer$cpContent$ddlStartDate" id="cphContainer_cpContent_ddlStartDate" class="form-control">
+	<option value="1">1</option>
+	<option value="2">2</option>
+	<option value="3">3</option>
+	<option value="4">4</option>
+	<option value="5">5</option>
+	<option value="6">6</option>
+	<option value="7">7</option>
+	<option value="8">8</option>
+	<option value="9">9</option>
+	<option value="10">10</option>
+	<option value="11">11</option>
+	<option value="12">12</option>
+	<option value="13">13</option>
+	<option value="14">14</option>
+	<option value="15">15</option>
+	<option value="16">16</option>
+	<option value="17">17</option>
+	<option value="18">18</option>
+	<option value="19">19</option>
+	<option value="20">20</option>
+	<option value="21">21</option>
+	<option value="22">22</option>
+	<option value="23">23</option>
+	<option value="24">24</option>
+	<option value="25">25</option>
+	<option value="26">26</option>
+	<option value="27">27</option>
+	<option value="28">28</option>
+	<option value="29">29</option>
+	<option selected="selected" value="30">30</option>
+	<option value="31">31</option>
+</select>
+                    <select name="ctl00$ctl00$cphContainer$cpContent$ddlStartYear" id="cphContainer_cpContent_ddlStartYear" class="form-control">
+	<option selected="selected" value="2026">2026</option>
+	<option value="2025">2025</option>
+	<option value="2024">2024</option>
+	<option value="2023">2023</option>
+	<option value="2022">2022</option>
+	<option value="2021">2021</option>
+	<option value="2020">2020</option>
+	<option value="2019">2019</option>
+	<option value="2018">2018</option>
+	<option value="2017">2017</option>
+	<option value="2016">2016</option>
+</select>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <label>To:</label>
+                <div class="form-inline">
+                    <select name="ctl00$ctl00$cphContainer$cpContent$ddlEndMonth" id="cphContainer_cpContent_ddlEndMonth" class="form-control">
+	<option value="January">January</option>
+	<option value="February">February</option>
+	<option value="March">March</option>
+	<option value="April">April</option>
+	<option value="May">May</option>
+	<option value="June">June</option>
+	<option value="July">July</option>
+	<option value="August">August</option>
+	<option value="September">September</option>
+	<option value="October">October</option>
+	<option value="November">November</option>
+	<option selected="selected" value="December">December</option>
+</select>
+                    <select name="ctl00$ctl00$cphContainer$cpContent$ddlEndDay" id="cphContainer_cpContent_ddlEndDay" class="form-control">
+	<option value="1">1</option>
+	<option value="2">2</option>
+	<option value="3">3</option>
+	<option value="4">4</option>
+	<option value="5">5</option>
+	<option value="6">6</option>
+	<option value="7">7</option>
+	<option value="8">8</option>
+	<option value="9">9</option>
+	<option value="10">10</option>
+	<option value="11">11</option>
+	<option value="12">12</option>
+	<option value="13">13</option>
+	<option value="14">14</option>
+	<option value="15">15</option>
+	<option value="16">16</option>
+	<option value="17">17</option>
+	<option value="18">18</option>
+	<option value="19">19</option>
+	<option value="20">20</option>
+	<option value="21">21</option>
+	<option value="22">22</option>
+	<option value="23">23</option>
+	<option value="24">24</option>
+	<option value="25">25</option>
+	<option value="26">26</option>
+	<option value="27">27</option>
+	<option value="28">28</option>
+	<option value="29">29</option>
+	<option value="30">30</option>
+	<option selected="selected" value="31">31</option>
+</select>
+                    <select name="ctl00$ctl00$cphContainer$cpContent$ddlEndYear" id="cphContainer_cpContent_ddlEndYear" class="form-control">
+	<option selected="selected" value="2026">2026</option>
+	<option value="2025">2025</option>
+	<option value="2024">2024</option>
+	<option value="2023">2023</option>
+	<option value="2022">2022</option>
+	<option value="2021">2021</option>
+	<option value="2020">2020</option>
+	<option value="2019">2019</option>
+	<option value="2018">2018</option>
+	<option value="2017">2017</option>
+	<option value="2016">2016</option>
+</select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2">
+                <b>Select Lotto Game</b>
+            </div>
+            <div class="col-lg-10">
+                <select name="ctl00$ctl00$cphContainer$cpContent$ddlSelectGame" id="cphContainer_cpContent_ddlSelectGame" class="form-control" style="width:200px;">
+	<option selected="selected" value="0">All Games</option>
+	<option value="18">Ultra Lotto 6/58</option>
+	<option value="17">Grand Lotto 6/55</option>
+	<option value="1">Super Lotto 6/49</option>
+	<option value="2">Mega Lotto 6/45</option>
+	<option value="13">Lotto 6/42</option>
+	<option value="5">6D Lotto</option>
+	<option value="6">4D Lotto</option>
+	<option value="8">3D Lotto 2PM</option>
+	<option value="9">3D Lotto 5PM</option>
+	<option value="10">3D Lotto 9PM</option>
+	<option value="15">2D Lotto 2PM</option>
+	<option value="16">2D Lotto 5PM</option>
+	<option value="11">2D Lotto 9PM</option>
+</select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-2">
+                &nbsp;
+            </div>
+            <div class="col-lg-10">
+                <input type="submit" name="ctl00$ctl00$cphContainer$cpContent$btnSearch" value="Search Lotto" id="cphContainer_cpContent_btnSearch" class="form-control btn btn-primary" style="width:150px;">
+                <br>
+                <br>
+            </div>
+        </div>
+        <div class="search-lotto-result-div">
+            <div class="error">
+                <span id="cphContainer_cpContent_lblError">Data is unavailable.</span>
+            </div>
+            <div>
+</div>
+        </div>
+    </div>
+            </article>
+        </div>
+        <div class="col-xs-3 border-left">
+    <div class="sidebar-right">
+        <div class="widget">
+            <div class="widget-title">Today's National Draw</div>
+            <div class="widget-content">
+                <input type="hidden" name="ctl00$ctl00$cphContainer$cpRightSidebar$TodaysNationalDraw$hSuspensionFrom" id="cphContainer_cpRightSidebar_TodaysNationalDraw_hSuspensionFrom" value="2021/03/29">
+<input type="hidden" name="ctl00$ctl00$cphContainer$cpRightSidebar$TodaysNationalDraw$hSuspensionTo" id="cphContainer_cpRightSidebar_TodaysNationalDraw_hSuspensionTo" value="2021/03/29">
+<input type="hidden" name="ctl00$ctl00$cphContainer$cpRightSidebar$TodaysNationalDraw$hSuspensionTitle" id="cphContainer_cpRightSidebar_TodaysNationalDraw_hSuspensionTitle" value="Suspended pursuant to the directives under the ECQ">
+<input type="hidden" name="ctl00$ctl00$cphContainer$cpRightSidebar$TodaysNationalDraw$hLentenFrom" id="cphContainer_cpRightSidebar_TodaysNationalDraw_hLentenFrom" value="2026/04/02">
+<input type="hidden" name="ctl00$ctl00$cphContainer$cpRightSidebar$TodaysNationalDraw$hLentenTo" id="cphContainer_cpRightSidebar_TodaysNationalDraw_hLentenTo" value="2026/04/04">
+<div class="item" id="NationalDraw">
+    <div id="cphContainer_cpRightSidebar_TodaysNationalDraw_pNationalDraw" class="TodayDraws">
+	<div id="gameslogo" class="col-md-12"><div class="col-md-6 col-sm-6 text-right p-0"></div><div class="col-md-6 col-sm-6 text-right p-0"></div></div><div class="col-md-12 text-center"><b>Fri, December 11, 2026<br>9:00 pm</b></div>
+</div>
+    <div class="text-center" style="padding:8px 0;">
+        <a id="cphContainer_cpRightSidebar_TodaysNationalDraw_lbLivestreaming" href="javascript:__doPostBack('ctl00$ctl00$cphContainer$cpRightSidebar$TodaysNationalDraw$lbLivestreaming','')">
+        </a>
+    </div>
+    <a class="btn btn-sm btn-primary btn-block drawsched" href="/Games/ScheduleOfDrawsAndHorseRaces.aspx">Schedule of Lotto Draws and Horse Races</a>
+</div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+        </div>
+        <!-- Agency Footer -->
+        <footer class="py-5 bg-dark">
+            <div class="container container-footer">
+<div class="footer-agency">
+    <div class="col-xs-2">
+        <div class="fa-logo">
+            <a style="display: block;" href="/Default.aspx"></a>
+            <div>Copyright © 2017. All rights reserved.</div>
+            <a style="display: block;" target="_blank" href="/pcsofiles/Certifications/ISO_9001-2015_DQS_Certificate_50502367QM15_2025-01-15 (2).pdf">
+                </a>
+            <a style="display: block;" target="_blank" href="/pcsofiles/Certifications/NPC_Reg2026_PIC-000-209-2026.jpg">
+                </a>
+        </div>
+    </div>
+    <div class="col-xs-3">
+        <h4>Quick Links</h4>
+        <div class="quicklinks">
+            <a href="/Corporate/Bidding.aspx" target="_blank"></a>
+            <a href="/Corporate/Newsletters.aspx" target="_blank"></a>
+            <a href="https://whistleblowing.gcg.gov.ph/" target="_blank"></a>
+        </div>
+    </div>
+    <div class="col-xs-3">
+        <h4>&nbsp;</h4>
+        <div class="quicklinks">
+            <a href="/pcsofiles/downloads/IRR-PCSO-Whistle-Blowing-Policy.pdf" target="_blank"></a>
+            <a href="/pcsofiles/transparency/09/FOI Manual 2025.pdf" target="_blank"></a>
+            <a href="/Corporate/GenderAndDevelopment.aspx" target="_blank"></a>
+        </div>
+    </div>
+    <div class="col-xs-2">
+        <div class="fa-logo">
+            <h4>Affiliations</h4>
+            <div>
+                <a href="https://www.asiapacific-lotteries.com/full-members/" target="_blank">
+                    </a><br>
+                <a href="https://world-lotteries.org/stakeholders/membership/lottery-members?q=PCSO" target="_blank">
+                    </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-2">
+        <h4>Follow or Like Us</h4>
+        <div>
+            <a href="https://www.facebook.com/pcsoofficialsocialmedia/" target="_blank">
+                </a>
+            <a href="https://www.youtube.com/channel/UCpOm2kv1upnIFoOT7rSp6hg/videos/" target="_blank">
+                </a>
+        </div>
+        <br>
+    </div>
+</div>
+            </div>
+        </footer>
+        <!-- Standard Footer -->
+        <div id="gwt-standard-footer"></iframe></div>
+    </form>
+</body></html>

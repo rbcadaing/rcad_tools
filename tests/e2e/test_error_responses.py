@@ -6,7 +6,13 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from structlog.testing import capture_logs
 
-from rcad_tools.domain.errors import ConflictError, DomainValidationError, NotFoundError
+from rcad_tools.domain.errors import (
+    ConflictError,
+    DomainValidationError,
+    NotFoundError,
+    UpstreamError,
+    UpstreamTimeoutError,
+)
 from rcad_tools.infrastructure.logging import configure_logging
 
 PROBLEM = "application/problem+json"
@@ -31,6 +37,14 @@ def app(app: FastAPI) -> FastAPI:
     @app.get("/test/domain-invalid")
     async def domain_invalid() -> None:
         raise DomainValidationError("Must be positive.", field="price")
+
+    @app.get("/test/upstream")
+    async def upstream() -> None:
+        raise UpstreamError("The results source could not be reached.")
+
+    @app.get("/test/upstream-timeout")
+    async def upstream_timeout() -> None:
+        raise UpstreamTimeoutError("The results source did not respond in time.")
 
     @app.post("/test/validate")
     async def validate(payload: Payload) -> Payload:
@@ -125,3 +139,24 @@ async def test_unsupported_method_is_problem_405(client: httpx.AsyncClient) -> N
     assert response.status_code == 405
     assert response.headers["content-type"] == PROBLEM
     assert "GET" in response.headers["allow"]
+
+
+@pytest.mark.parametrize(
+    ("path", "status", "code"),
+    [
+        ("/test/upstream", 502, "upstream_error"),
+        ("/test/upstream-timeout", 504, "upstream_timeout"),
+    ],
+)
+async def test_upstream_errors_map_to_gateway_statuses(
+    client: httpx.AsyncClient, path: str, status: int, code: str
+) -> None:
+    response = await client.get(path)
+
+    assert response.status_code == status
+    assert response.headers["content-type"] == PROBLEM
+    body = response.json()
+    assert body.keys() >= PROBLEM_FIELDS
+    assert body["status"] == status
+    assert body["type"] == f"/problems/{code}"
+    assert body["request_id"] == response.headers["x-request-id"]

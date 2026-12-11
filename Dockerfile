@@ -4,8 +4,8 @@ ARG UV_VERSION=0.13.10
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 
-# ---- builder: resolve and install dependencies into /app/.venv ----
-FROM python:${PYTHON_VERSION}-slim AS builder
+# ---- deps: third-party dependencies only, keyed on the lockfile ----
+FROM python:${PYTHON_VERSION}-slim AS deps
 COPY --from=uv /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -19,6 +19,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv sync --frozen --no-dev --no-install-project
 
+# ---- builder: add the project itself ----
+FROM deps AS builder
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
@@ -26,8 +28,21 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # ---- runtime: only the virtualenv and migrations, as an unprivileged user ----
 FROM python:${PYTHON_VERSION}-slim AS runtime
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+# Chromium, its system libraries and Xvfb for the lotto check (libatomic1 is
+# needed by the Node driver bundled with Playwright, at build and run time). PCSO blocks
+# headless browsers, so Chromium runs headed on a virtual display. The deps
+# venv is only mounted (not copied), so this ~400 MB layer is rebuilt only when
+# the lockfile changes, not on every code change.
+RUN --mount=type=bind,from=deps,source=/app/.venv,target=/app/.venv \
+    apt-get update \
+    && apt-get install -y --no-install-recommends xvfb libatomic1 \
+    && /app/.venv/bin/playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/* \
+    && chmod -R a+rX "${PLAYWRIGHT_BROWSERS_PATH}"
+# Chromium needs a writable home (profile and crash-handler state), so the user gets one.
 RUN groupadd --system app \
-    && useradd --system --gid app --home-dir /app --no-create-home app \
+    && useradd --system --gid app --home-dir /home/app --create-home app \
     && mkdir -p /app/data \
     && chown app:app /app/data
 WORKDIR /app

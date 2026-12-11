@@ -41,3 +41,17 @@ class DomainValidationError(AppError):
     def __init__(self, detail: str, *, field: str | None = None) -> None:
         super().__init__(detail)
         self.field = field
+
+
+class UpstreamError(AppError):
+    """A system this service depends on failed or returned something unusable."""
+
+    code = "upstream_error"
+    title = "Upstream service error"
+
+
+class UpstreamTimeoutError(UpstreamError):
+    """A system this service depends on did not respond in time."""
+
+    code = "upstream_timeout"
+    title = "Upstream service timed out"

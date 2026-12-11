@@ -30,6 +30,7 @@ domain         entities, value objects, repository ports, errors      (framework
 ```sh
 uv sync --all-extras                  # install runtime + dev deps (and the optional otel extra)
 uv run pre-commit install             # run lint/type checks on every commit
+uv run playwright install chromium    # browser for the live lotto check
 uv run alembic upgrade head           # create/upgrade ./data/app.db
 uv run rcad-tools --reload            # http://127.0.0.1:8000/docs
 ```
@@ -58,6 +59,11 @@ Settings are read from `RCAD_`-prefixed environment variables or a `.env` file. 
 | `RCAD_OTEL_ENABLED` | `false` | Needs the `otel` extra (`uv sync --extra otel`). |
 | `RCAD_OTEL_ENDPOINT` | none | OTLP/HTTP traces endpoint, e.g. `http://localhost:4318/v1/traces`. |
 | `RCAD_OTEL_SERVICE_NAME` | `rcad-tools` | |
+| `RCAD_PCSO_URL` | `https://www.pcso.gov.ph/searchlottoresult.aspx` | PCSO lotto results search used by the live check. |
+| `RCAD_PCSO_TIMEOUT_SECONDS` | `45` | Whole live fetch (load, submit, wait). Exceeding it returns 504. |
+| `RCAD_PCSO_MAX_CONCURRENCY` | `2` | Browser pages open at once; further checks wait. |
+| `RCAD_LOTTO_MAX_RANGE_DAYS` | `366` | Longest date range a check accepts, counting both ends. |
+| `RCAD_BROWSER_HEADLESS` | `false` | PCSO blocks headless browsers, so a visible Chromium window opens for each live check. `true` hides it, but live checks then fail with 502. |
 
 ## API
 
@@ -70,8 +76,57 @@ Settings are read from `RCAD_`-prefixed environment variables or a `.env` file. 
 | `GET` | `/api/v1/items/{id}` | Fetch one item. |
 | `PATCH` | `/api/v1/items/{id}` | Partial update. Send `"description": null` to clear it. |
 | `DELETE` | `/api/v1/items/{id}` | Returns 204. |
+| `POST` | `/api/v1/lotto/check` | Check a lotto combination against PCSO draws. See below. |
 
 Prices are decimals with at most two places and are returned as strings (`"9.99"`). Every response carries `X-Request-ID`: the one you sent (1–128 visible ASCII characters), or a generated UUID.
+
+### Lotto check
+
+`POST /api/v1/lotto/check` lists every Ultra Lotto 6/58, Grand Lotto 6/55, Superlotto 6/49, Megalotto 6/45 and Lotto 6/42 draw in a date range that shares at least one number with your combination. Digit games (6D, 4D, 3D, 2D) are ignored.
+
+```sh
+curl -X POST localhost:8000/api/v1/lotto/check -H 'content-type: application/json' \
+     -d '{"start_date": "2026-11-01", "end_date": "2026-11-30", "combination": [3, 12, 29, 41, 50, 56]}'
+```
+
+```json
+{
+  "start_date": "2026-11-01",
+  "end_date": "2026-11-30",
+  "combination": [3, 12, 29, 41, 50, 56],
+  "draws_checked": 66,
+  "hits": [
+    {
+      "game": "Grand Lotto 6/55",
+      "draw_date": "2026-11-30",
+      "winning_numbers": [50, 49, 4, 9, 20, 37],
+      "matched_numbers": [50],
+      "match_count": 1
+    },
+    {
+      "game": "Megalotto 6/45",
+      "draw_date": "2026-11-30",
+      "winning_numbers": [3, 14, 18, 5, 25, 43],
+      "matched_numbers": [3],
+      "match_count": 1
+    },
+    {
+      "game": "Ultra Lotto 6/58",
+      "draw_date": "2026-11-29",
+      "winning_numbers": [12, 56, 3, 29, 36, 39],
+      "matched_numbers": [3, 12, 29, 56],
+      "match_count": 4
+    }
+  ]
+}
+```
+
+(The first 3 of 24 hits are shown.)
+
+- `combination` is exactly 6 distinct whole numbers from 1 to 58, in any order. The dates are inclusive and the range is at most `RCAD_LOTTO_MAX_RANGE_DAYS` long. PCSO's search covers 2016 to the current year. Invalid input returns 422.
+- `hits` lists the newest draws first, then 6/58 down to 6/42 within a day. `winning_numbers` are in PCSO's order; `matched_numbers` are ascending. `draws_checked` counts the 6-number draws found in the range.
+- **Live fetch.** Results are read from pcso.gov.ph on every request. PCSO's bot protection answers plain HTTP clients and headless browsers with 403, so the service drives a visible Chromium window (under Xvfb in Docker). Only an ordinary, unmodified browser is used. A refusal or unreadable page returns 502, and a slow answer returns 504.
+- **`results_html` fallback.** If PCSO blocks the service, search on <https://www.pcso.gov.ph/searchlottoresult.aspx> in your own browser, save the page (Ctrl+S, "Webpage, HTML only"), and send its contents as `results_html`. The service then checks that page and does not contact PCSO. Draws outside the requested range are ignored. A page it cannot read returns 422.
 
 ## Testing and quality checks
 
@@ -80,6 +135,7 @@ uv run pytest                                   # all tests
 uv run pytest tests/unit                        # fast, no I/O
 uv run pytest tests/e2e/test_items_api.py::TestCreateItem::test_valid_item_created
 uv run pytest --cov                             # with coverage (fails under 90%)
+uv run pytest -m live                           # one real check against pcso.gov.ph (opens a browser window)
 
 uv run ruff check . && uv run ruff format --check .
 uv run mypy                                     # strict
@@ -88,6 +144,8 @@ uv run alembic check                            # models and migrations agree
 ```
 
 Tests are split into `tests/unit` (domain and use cases against in-memory fakes from `tests/fakes.py`), `tests/integration` (repositories on real SQLite, rolled back after every test) and `tests/e2e` (HTTP through the whole app). Each test gets its own copy of a database that is migrated once per session.
+
+Tests marked `browser` drive headless Chromium against saved PCSO pages in `tests/fixtures/pcso/` (every request is intercepted, so they never reach pcso.gov.ph). They skip if Chromium is not installed. Tests marked `live` are deselected by default.
 
 ## Docker
 

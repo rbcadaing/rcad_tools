@@ -42,6 +42,14 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = Field(default_factory=list)
 
+    pcso_url: str = "https://www.pcso.gov.ph/searchlottoresult.aspx"
+    pcso_timeout_seconds: float = Field(default=45, gt=0)
+    pcso_max_concurrency: int = Field(default=2, ge=1)
+    lotto_max_range_days: int = Field(default=366, ge=1)
+    # PCSO's bot protection blocks headless browsers, so the default is a
+    # visible window (under Xvfb where there is no display).
+    browser_headless: bool = False
+
     @property
     def docs_enabled(self) -> bool:
         """Interactive API docs are served everywhere except production."""
