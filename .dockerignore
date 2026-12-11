@@ -1,0 +1,26 @@
+# Keep the build context small and free of local state.
+.git
+.github
+.venv
+.env
+.env.*
+!.env.example
+data/
+**/__pycache__
+**/*.py[oc]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+.coverage*
+htmlcov/
+dist/
+build/
+tests/
+openspec/
+.claude/
+CLAUDE.md
+docker-compose*.yml
+Dockerfile
+.dockerignore
+.pre-commit-config.yaml

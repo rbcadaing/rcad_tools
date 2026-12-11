@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    image: rcad-tools:local
+    ports:
+      - "${API_HOST_PORT:-8000}:8000"
+    environment:
+      RCAD_PORT: "8000"  # fixed inside the container; change API_HOST_PORT instead
+      RCAD_ENVIRONMENT: ${RCAD_ENVIRONMENT:-development}
+      RCAD_LOG_LEVEL: ${RCAD_LOG_LEVEL:-INFO}
+      RCAD_LOG_FORMAT: ${RCAD_LOG_FORMAT:-json}
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - rcad-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  rcad-data:
