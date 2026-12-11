@@ -44,8 +44,8 @@
 
 ## 8. Containerisation and CI
 
-- [ ] 8.1 Write a multi-stage Dockerfile (python:3.14-slim, uv builder with `--frozen --no-dev`, non-root runtime, `HEALTHCHECK` on `/health/live`, entrypoint running `alembic upgrade head`) and `.dockerignore`; verify `docker build .` succeeds and the container reports healthy
-- [ ] 8.2 Write `docker-compose.yml` with a named volume for `/app/data` and `.env` support; verify `docker compose up` serves `/health/ready` with 200 and an item created survives `docker compose restart`
+- [x] 8.1 Write a multi-stage Dockerfile (python:3.14-slim, uv builder with `--frozen --no-dev`, non-root runtime, `HEALTHCHECK` on `/health/live`, entrypoint running `alembic upgrade head`) and `.dockerignore`; verify `docker build .` succeeds and the container reports healthy
+- [x] 8.2 Write `docker-compose.yml` with a named volume for `/app/data` and `.env` support; verify `docker compose up` serves `/health/ready` with 200 and an item created survives `docker compose restart`
 - [x] 8.3 Add `.github/workflows/ci.yml` (setup-uv, cache, `uv sync --locked`, ruff, mypy, lint-imports, pytest with coverage, docker build) on push and pull_request to `main`; verify the workflow file passes `actionlint` (or a dry run) and the same commands pass locally
 
 ## 9. Documentation and final integration check
