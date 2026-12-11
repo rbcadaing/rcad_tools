@@ -10,6 +10,8 @@ from uuid import UUID
 from rcad_tools.domain.items.entities import Item
 from rcad_tools.domain.items.errors import ItemNameConflictError
 from rcad_tools.domain.items.value_objects import ItemName
+from rcad_tools.domain.lotto.draws import DrawResult
+from rcad_tools.domain.lotto.value_objects import DateRange
 
 
 class FixedClock:
@@ -88,3 +90,33 @@ class FakeUnitOfWork:
 
     async def rollback(self) -> None:
         self.items = InMemoryItemRepository(copy.deepcopy(self.committed))
+
+
+class FakeLottoResultSource:
+    """Returns canned draws (or raises a canned error) and records every fetch."""
+
+    def __init__(self, draws: Sequence[DrawResult] = (), *, error: Exception | None = None) -> None:
+        self.draws = list(draws)
+        self.error = error
+        self.calls: list[DateRange] = []
+
+    async def fetch(self, date_range: DateRange) -> Sequence[DrawResult]:
+        self.calls.append(date_range)
+        if self.error is not None:
+            raise self.error
+        return list(self.draws)
+
+
+class FakeLottoResultsParser:
+    """Returns canned draws for any page (or raises a canned error) and records each page."""
+
+    def __init__(self, draws: Sequence[DrawResult] = (), *, error: Exception | None = None) -> None:
+        self.draws = list(draws)
+        self.error = error
+        self.pages: list[str] = []
+
+    def parse(self, html: str) -> Sequence[DrawResult]:
+        self.pages.append(html)
+        if self.error is not None:
+            raise self.error
+        return list(self.draws)

@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from rcad_tools import __version__
 from rcad_tools.infrastructure.logging import configure_logging
+from rcad_tools.infrastructure.lotto.browser import PlaywrightBrowserManager
 from rcad_tools.infrastructure.persistence.database import create_engine, create_session_factory
 from rcad_tools.infrastructure.settings import Settings
 from rcad_tools.infrastructure.telemetry import setup_tracing
@@ -31,7 +32,7 @@ def create_app(
 ) -> FastAPI:
     """Build a fully wired FastAPI application.
 
-    Resources with a lifetime (the database engine) are created in the lifespan
+    Resources with a lifetime (the database engine, the shared browser) are created in the lifespan
     and exposed on ``app.state`` for the dependency providers. ``span_exporter``
     overrides the OTLP exporter when tracing is enabled (used by tests).
     """
@@ -43,12 +44,18 @@ def create_app(
         engine = create_engine(settings.database_url)
         app.state.engine = engine
         app.state.session_factory = create_session_factory(engine)
+        # Chromium itself is launched on the first lotto check, not here.
+        browser = PlaywrightBrowserManager(
+            headless=settings.browser_headless, max_concurrency=settings.pcso_max_concurrency
+        )
+        app.state.browser = browser
         if tracing is not None:
             tracing.instrument_engine(engine)
         logger.info("startup", environment=settings.environment, version=__version__)
         try:
             yield
         finally:
+            await browser.aclose()
             await engine.dispose()
             if tracing is not None:
                 tracing.shutdown()

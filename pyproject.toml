@@ -10,7 +10,9 @@ requires-python = ">=3.14.0"
 dependencies = [
     "aiosqlite>=0.22.1",
     "alembic>=1.20.1",
+    "beautifulsoup4>=4.15.0",
     "fastapi>=0.167.0",
+    "playwright>=1.66.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "sqlalchemy[asyncio]>=2.1.10",
@@ -93,7 +95,11 @@ warn_required_dynamic_aliases = true
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-addopts = ["-ra", "--strict-markers", "--strict-config"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not live"]
+markers = [
+    "browser: drives a real Chromium through Playwright; skipped when Chromium is not installed",
+    "live: talks to the real pcso.gov.ph; deselected by default, run with -m live",
+]
 
 [tool.coverage.run]
 source = ["rcad_tools"]
@@ -129,5 +135,5 @@ type = "forbidden"
 source_modules = ["rcad_tools.domain", "rcad_tools.application"]
 forbidden_modules = [
     "fastapi", "starlette", "pydantic", "pydantic_settings", "sqlalchemy",
-    "alembic", "structlog", "uvicorn", "opentelemetry",
+    "alembic", "structlog", "uvicorn", "opentelemetry", "playwright", "bs4",
 ]

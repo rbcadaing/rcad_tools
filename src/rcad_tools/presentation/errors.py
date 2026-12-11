@@ -13,6 +13,8 @@ from rcad_tools.domain.errors import (
     ConflictError,
     DomainValidationError,
     NotFoundError,
+    UpstreamError,
+    UpstreamTimeoutError,
 )
 
 PROBLEM_MEDIA_TYPE: Final = "application/problem+json"
@@ -24,6 +26,8 @@ _STATUS_BY_ERROR: Final[dict[type[AppError], HTTPStatus]] = {
     NotFoundError: HTTPStatus.NOT_FOUND,
     ConflictError: HTTPStatus.CONFLICT,
     DomainValidationError: HTTPStatus.UNPROCESSABLE_CONTENT,
+    UpstreamTimeoutError: HTTPStatus.GATEWAY_TIMEOUT,
+    UpstreamError: HTTPStatus.BAD_GATEWAY,
 }
 
 
