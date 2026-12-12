@@ -20,6 +20,14 @@ Request validation failures SHALL return 422 with an `errors` array where each e
 - **WHEN** a client posts an item with an empty `name` and a negative `price`
 - **THEN** the response status is 422 and `errors` contains one entry for `name` and one for `price`
 
+#### Scenario: Malformed JSON body
+- **WHEN** a client posts a body that is not valid JSON, such as a number with a leading zero
+- **THEN** the response status is 422 and `errors` contains one entry with `field` `body` and a `message` giving the line, column and character position and the parser's reason
+
+#### Scenario: Leading zero in a JSON number
+- **WHEN** a client posts a body containing a number written with a leading zero, such as `02`
+- **THEN** the `message` says that numbers cannot have leading zeros and shows the corrected number, such as `2`
+
 ### Requirement: Business errors map to status codes
 Missing resources SHALL map to 404 and uniqueness or state conflicts SHALL map to 409, each with a `detail` that describes the problem without exposing internals.
 

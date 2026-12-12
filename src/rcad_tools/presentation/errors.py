@@ -103,12 +103,54 @@ def _field_path(location: tuple[int | str, ...]) -> str:
     return ".".join(str(part) for part in parts) or "body"
 
 
+def _leading_zero_number(document: str, position: int) -> str | None:
+    """Return the number ending at ``position`` if it has a leading zero, like ``02``."""
+    start = position
+    while start > 0 and document[start - 1].isdigit():
+        start -= 1
+    end = position
+    while end < len(document) and document[end].isdigit():
+        end += 1
+    number = document[start:end]
+    if start < position and len(number) > 1 and number[0] == "0":
+        return number
+    return None
+
+
+def _json_error_message(error: dict[str, Any], document: Any) -> str:
+    # FastAPI puts the character offset in ``loc`` and the raw body on the exception.
+    location = tuple(error["loc"])
+    position = location[1] if len(location) > 1 and isinstance(location[1], int) else None
+    reason = error.get("ctx", {}).get("error")
+    text = document.decode(errors="replace") if isinstance(document, bytes) else document
+
+    message = "Invalid JSON"
+    if position is not None and isinstance(text, str) and position <= len(text):
+        line = text.count("\n", 0, position) + 1
+        column = position - (text.rfind("\n", 0, position) + 1) + 1
+        message += f" at line {line}, column {column} (character {position})"
+        number = _leading_zero_number(text, position)
+        if number is not None:
+            fixed = number.lstrip("0") or "0"
+            return (
+                f"{message}: numbers cannot have leading zeros. Write {fixed} instead of {number}."
+            )
+    elif position is not None:
+        message += f" at character {position}"
+    if reason:
+        message += f": {reason}"
+    return message
+
+
+def _validation_entry(error: dict[str, Any], body: Any) -> dict[str, str]:
+    if error.get("type") == "json_invalid":
+        return {"field": "body", "message": _json_error_message(error, body)}
+    return {"field": _field_path(tuple(error["loc"])), "message": error["msg"]}
+
+
 async def _handle_request_validation(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)  # noqa: S101
-    errors = [
-        {"field": _field_path(tuple(error["loc"])), "message": error["msg"]}
-        for error in exc.errors()
-    ]
+    errors = [_validation_entry(error, exc.body) for error in exc.errors()]
     return problem_response(
         request,
         status=HTTPStatus.UNPROCESSABLE_CONTENT,

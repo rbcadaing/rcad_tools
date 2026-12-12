@@ -19,9 +19,9 @@ class LottoCheckRequest(BaseModel):
         json_schema_extra={
             "examples": [
                 {
-                    "start_date": "2026-11-01",
-                    "end_date": "2026-11-30",
-                    "combination": [5, 12, 23, 34, 45, 56],
+                    "start_date": "2026-12-10",
+                    "end_date": "2026-12-13",
+                    "combination": [2, 12, 14, 16, 28, 29],
                 }
             ]
         }
