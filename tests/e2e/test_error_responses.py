@@ -95,6 +95,44 @@ async def test_request_validation_lists_each_field(client: httpx.AsyncClient) ->
     assert all(error["message"] for error in response.json()["errors"])
 
 
+async def test_malformed_json_names_body_and_position(client: httpx.AsyncClient) -> None:
+    response = await client.post(
+        "/test/validate",
+        content=b'{\n  "name": "x",\n  "price": 1 2\n}',
+        headers={"content-type": "application/json"},
+    )
+
+    assert response.status_code == 422
+    assert response.headers["content-type"] == PROBLEM
+    assert response.json()["errors"] == [
+        {
+            "field": "body",
+            "message": (
+                "Invalid JSON at line 3, column 14 (character 30): Expecting ',' delimiter"
+            ),
+        }
+    ]
+
+
+async def test_leading_zero_in_json_gets_a_hint(client: httpx.AsyncClient) -> None:
+    response = await client.post(
+        "/test/validate",
+        content=b'{\n  "name": "x",\n  "price": 02\n}',
+        headers={"content-type": "application/json"},
+    )
+
+    assert response.status_code == 422
+    assert response.json()["errors"] == [
+        {
+            "field": "body",
+            "message": (
+                "Invalid JSON at line 3, column 13 (character 29): numbers cannot have"
+                " leading zeros. Write 2 instead of 02."
+            ),
+        }
+    ]
+
+
 async def test_unexpected_error_is_opaque_and_logged(client: httpx.AsyncClient) -> None:
     with capture_logs() as logs:
         response = await client.get("/test/boom")
